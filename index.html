@@ -71,6 +71,19 @@ th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var
 .ck .nums div{display:grid}.ck .nums b{font-size:30px;line-height:1.1}.ck .nums span{font-size:12px;color:var(--muted)}
 .ck .nums .a b{color:var(--brand)}
 .ck small{font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.lc{width:100%;height:auto;display:block}
+.lc text{font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--muted)}
+.lc .grid{stroke:var(--line);stroke-width:1}
+.lc .val{font-weight:700;fill:var(--fg);font-size:12px}
+.wlegend{display:flex;gap:10px 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.wlegend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.wlegend button[aria-pressed=false]{opacity:.35}
+.wlegend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.wlegend button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 footer{font-size:12px;color:var(--muted);text-align:center}
 </style>
 </head>
@@ -102,6 +115,14 @@ footer{font-size:12px;color:var(--muted);text-align:center}
     <div class="bars" id="bars"></div>
   </section>
 
+  <section class="card" id="wk-sec">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Weekly registrations</h2>
+    <div class="seg" role="group" aria-label="Chart view"><button id="wk-w" aria-pressed="true">Weekly</button><button id="wk-c" aria-pressed="false">Cumulative</button></div></div>
+    <p class="note">2027 registrations by registration date. Weeks end on Thursday; the last week is still in progress. Tap a name to show or hide its line.</p>
+    <div class="wlegend" id="wk-leg"></div>
+    <svg class="lc" id="wk" role="img" aria-label="Line chart of weekly 2027 registrations"></svg>
+  </section>
+
   <section class="card">
     <h2>Panchayath summary</h2>
     <p class="note">Active, cash in hand and pending are the 2027 portal status of existing members. % renewed = existing ÷ past 3 years (2024–2026) members.</p>
@@ -122,7 +143,7 @@ footer{font-size:12px;color:var(--muted);text-align:center}
   </section>
   <footer>Counts only · Source: Security Scheme 2027 portal export</footer>
 </div>
-<script src="data.js?v=1796997906"></script>
+<script src="data.js?v=1796998382"></script>
 <script>
 (function(){
 const D=window.SS_DATA, f0=new Intl.NumberFormat('en'), fmt=n=>f0.format(n), pct=v=>(v*100).toFixed(1)+'%';
@@ -170,6 +191,35 @@ tile(KB,'new',T.new,'New members','Not in past 3 years list');
 const max=Math.max(1,...P.map(r=>r.total_2027)), B=document.getElementById('bars');
 P.forEach(r=>{const row=el('div','brow');row.append(el('div','n',r.panchayath));const tr=el('div','track');tr.title=`${r.panchayath}: ${r.existing} existing + ${r.new} new`;
  const a=el('i');a.style.width=(r.existing/max*100)+'%';a.style.background='var(--brand2)';const b=el('i');b.style.width=(r.new/max*100)+'%';b.style.background='var(--new)';tr.append(a,b);row.append(tr,el('div','t',fmt(r.total_2027)));B.appendChild(row);});
+const W=D.weekly;
+if(!W||!W.weeks.length)document.getElementById('wk-sec').hidden=true;else{
+ const PAL={'Total':'var(--brand)','OTHUKKUNGAL':'#2f7d5a','AR NAGAR':'#1f6fb2','VENGARA':'#c2410c','OORAKAM':'#7c3aed','KANNAMANGALAM':'#b8860b','PARAPPOOR':'#db2777','PENDING':'#64748b'};
+ const ttl=s=>s==='Total'?'Total':s.split(' ').map(w=>w.length<=2?w:w[0]+w.slice(1).toLowerCase()).join(' ');
+ const names=['Total',...Object.keys(W.series).sort((a,b)=>W.series[b].reduce((x,y)=>x+y,0)-W.series[a].reduce((x,y)=>x+y,0))];
+ const raw=k=>k==='Total'?W.total:W.series[k];
+ const on=new Set(['Total',...names.slice(1).filter(k=>k!=='PENDING')]);let cum=false;
+ const svg=document.getElementById('wk'),NS='http://www.w3.org/2000/svg';
+ const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+ const lab=w=>{const d=new Date(w+'T00:00:00Z');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});};
+ const leg=document.getElementById('wk-leg');
+ names.forEach(k=>{const b=el('button');b.setAttribute('aria-pressed',on.has(k));const i=el('i');i.style.background=PAL[k]||'#888';if(k==='Total')i.style.height='4px';b.append(i,ttl(k));
+  b.addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw();});leg.appendChild(b);});
+ function draw(){svg.textContent='';const n=W.weeks.length,VW=Math.max(320,Math.min(1060,svg.clientWidth||700)),VH=VW<500?260:300,L=36,R=16,T=18,B=34;
+  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  const ser=names.filter(k=>on.has(k)).map(k=>{let v=raw(k).slice();if(cum){let s=0;v=v.map(x=>s+=x);}return [k,v];});
+  const mx=Math.max(1,...ser.flatMap(s=>s[1]));const st=Math.pow(10,Math.floor(Math.log10(mx)));const step=[1,2,5,10].map(m=>m*st).find(s=>mx/s<=5)||st*10;const top=Math.ceil(mx/step)*step;
+  const x=i=>L+(n<2?0:i*(VW-L-R)/(n-1)),y=v=>T+(VH-T-B)*(1-v/top);
+  for(let v=0;v<=top;v+=step){svg.appendChild(mk('line',{x1:L,x2:VW-R,y1:y(v),y2:y(v),class:'grid'}));const t=mk('text',{x:L-6,y:y(v)+4,'text-anchor':'end'});t.textContent=fmt(v);svg.appendChild(t);}
+  const every=Math.ceil(n/(VW<500?5:10));
+  W.weeks.forEach((w,i)=>{if(i!==n-1&&(i%every||n-1-i<every))return;const t=mk('text',{x:x(i),y:VH-12,'text-anchor':i===0?'start':i===n-1?'end':'middle'});t.textContent=lab(w)+(i===n-1?'*':'');svg.appendChild(t);});
+  ser.slice().reverse().forEach(([k,v])=>{const c=PAL[k]||'#888',tot=k==='Total';
+   svg.appendChild(mk('path',{d:v.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p).toFixed(1)).join(''),fill:'none',stroke:c,'stroke-width':tot?3.5:2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+   v.forEach((p,i)=>{const dot=mk('circle',{cx:x(i),cy:y(p),r:tot?4:3,fill:c});const tt=mk('title',{});tt.textContent=`${ttl(k)} · week ending ${lab(W.weeks[i])}: ${fmt(p)}`;dot.appendChild(tt);svg.appendChild(dot);});
+   if(tot){v.forEach((p,i)=>{if(!p||(VW<500&&cum&&i!==n-1&&i%2!==(n-1)%2))return;const t=mk('text',{x:x(i),y:y(p)-9,'text-anchor':i===0?'start':i===n-1?'end':'middle',class:'val'});t.textContent=fmt(p);svg.appendChild(t);});}});}
+ const bw=document.getElementById('wk-w'),bc=document.getElementById('wk-c');
+ const setv=c=>{cum=c;bw.setAttribute('aria-pressed',!c);bc.setAttribute('aria-pressed',c);draw();};
+ bw.addEventListener('click',()=>setv(false));bc.addEventListener('click',()=>setv(true));
+ draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150);});}
 const pc=v=>{const w=el('span','pct');w.appendChild(el('span',null,pct(v)));const b=el('span','bar');const i=el('i');i.style.width=Math.min(100,v*100)+'%';b.appendChild(i);w.appendChild(b);return w;};
 const tb=document.querySelector('#pt tbody');
 P.forEach(r=>{const tr=el('tr');[['panchayath','l b'],['total_2027','b'],['existing'],['new'],['active'],['cash_in_hand'],['pending'],['past_3_years'],['not_renewed','w'],['not_renewing'],['pct_renewed']].forEach(([k,c])=>{const td=el('td',c||'');if(k==='pct_renewed')td.appendChild(pc(r[k]));else td.textContent=k==='panchayath'?r[k]:fmt(r[k]);tr.appendChild(td);});tb.appendChild(tr);});
