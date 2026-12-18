@@ -28,7 +28,8 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5.5vw,34px);line-height:1.12;font-weigh
 .sub{opacity:.9;font-size:14px}
 .chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12.5px}
 .chip i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
-.hstat{display:flex;align-items:center;gap:18px}
+.hstat{display:flex;align-items:center;gap:44px}
+@media(max-width:700px){.hstat{width:100%;justify-content:space-between;gap:20px;padding:0 6px}.big{text-align:right}.big .bs{display:inline-block}}
 .big b{display:block;font-size:clamp(46px,13vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big .bl{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.95;margin-top:6px}
 .big .bs{display:inline-block;margin-top:8px;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px}
@@ -182,7 +183,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px;lin
   </footer>
 </main>
 
-<script src="data.js?v=1797573323"></script>
+<script src="data.js?v=1797573479"></script>
 <script>
 (function(){
 const D = window.SS_DATA; if(!D) return;
