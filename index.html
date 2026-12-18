@@ -20,7 +20,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
-.hero{background:linear-gradient(135deg,#0b3d2a 0%,#0f5132 45%,#0e7c66 100%);color:#fff;padding:22px 0 66px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#0b3d2a 0%,#0f5132 45%,#0e7c66 100%);color:#fff;padding:22px 0 70px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%)}
 .hero .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:0;position:relative;z-index:1}
 .org{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
@@ -28,7 +28,12 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5.5vw,34px);line-height:1.12;font-weigh
 .sub{opacity:.9;font-size:14px}
 .chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12.5px}
 .chip i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.hstat{display:flex;align-items:center;gap:18px}
+.big b{display:block;font-size:clamp(46px,13vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big .bl{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.95;margin-top:6px}
+.big .bs{display:inline-block;margin-top:8px;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px}
 .ring{position:relative;width:136px;height:136px;flex:none}
+@media(max-width:400px){.ring{width:118px;height:118px}.ring .v b{font-size:27px}}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring .v b{font-size:32px;font-weight:800;line-height:1}
@@ -113,10 +118,13 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px;lin
       <div class="sub">Renewal &amp; registration progress</div>
       <div class="chip"><i></i><span id="upd">Updated</span></div>
     </div>
+    <div class="hstat">
     <div class="ring" role="img" id="ringbox" aria-label="Percent of 2026 reached">
       <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/>
       <circle id="ringv" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.3s ease"/></svg>
       <div class="v"><b id="ringn">–</b><span>of 2026<br>reached</span></div>
+    </div>
+      <div class="big"><b id="bign">–</b><span class="bl">registered for 2027</span><span class="bs" id="bigs"></span></div>
     </div>
   </div>
 </header>
@@ -174,7 +182,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px;lin
   </footer>
 </main>
 
-<script src="data.js?v=1797573156"></script>
+<script src="data.js?v=1797573323"></script>
 <script>
 (function(){
 const D = window.SS_DATA; if(!D) return;
@@ -197,6 +205,8 @@ const C = D.compare_2026 || {}; const prevTot = Object.values(C).reduce((a,b) =>
 const pct = prevTot ? T.total/prevTot*100 : 0; const gap = prevTot - T.total;
 
 $('#ringn').textContent = pc0(pct);
+$('#bign').textContent = fmt(T.total);
+$('#bigs').textContent = gap > 0 ? `of ${fmt(prevTot)} in 2026 · ${fmt(gap)} to go` : `${fmt(-gap)} above 2026 (${fmt(prevTot)})`;
 $('#ringbox').setAttribute('aria-label', `${pc0(pct)} of 2026 reached`);
 setTimeout(() => { $('#ringv').style.strokeDashoffset = 326.7*(1 - Math.min(pct,100)/100); }, 200);
 
