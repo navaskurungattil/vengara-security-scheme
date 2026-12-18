@@ -1,244 +1,307 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vengara Security Scheme 2027</title>
-<meta name="description" content="Riyadh KMCC Vengara Mandalam – Security Scheme 2027 renewal status">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2a">
+<title>Vengara Mandalam · Security Scheme 2027</title>
 <style>
-:root{--bg:#f3f5f2;--panel:#fff;--fg:#17241d;--muted:#5d6b63;--line:#dfe5df;--brand:#0f5132;--brand2:#2f7d5a;--new:#1f6fb2;--warn:#b54708;--track:#e7ece7;--stop:#6d4aa8;--stopbg:#f3eefb;--stopline:#ddd0f2}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--panel:#17201b;--fg:#e8efe9;--muted:#9aaba1;--line:#2a3630;--brand:#3fa877;--brand2:#2b8a5f;--new:#5aa5e6;--warn:#f0a35e;--track:#24302a;--stop:#c3a8f5;--stopbg:#221d2e;--stopline:#3b3150;color-scheme:dark}}
+:root{
+  --bg:#f3f6f4; --card:#ffffff; --fg:#13231b; --muted:#5f6f67; --line:#e3e9e5;
+  --brand:#0f5132; --brand2:#0e7c66;
+  --c-act:#15803d; --c-cash:#1d4ed8; --c-pen:#b45309;
+  --radius:18px; --shadow:0 1px 2px rgba(16,40,30,.06),0 6px 20px rgba(16,40,30,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1310; --card:#121d18; --fg:#e7efea; --muted:#94a59c; --line:#22302a; --shadow:0 1px 2px rgba(0,0,0,.45);
+        --c-act:#22c55e; --c-cash:#60a5fa; --c-pen:#f59e0b}
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px}
-header.hero{background:#0f5132;color:#fff;border-radius:18px;padding:22px 24px}
-.org{font-weight:700;font-size:17px}.sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:2px}
-h1{font-size:clamp(26px,5vw,38px);margin:8px 0 4px;line-height:1.15}
-.asof{opacity:.85;font-size:14px}
-.upd{opacity:.85;font-size:14px;margin-top:2px}
-.take{color:var(--muted);margin:0}
-.group{display:grid;gap:10px}
-#k-total{display:grid}
-.glabel{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 2px 0}
-.reg{display:grid;gap:10px;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr)}
-.stat{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.base{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
-.kpi.mute{background:var(--stopbg);border-color:var(--stopline)}.kpi.mute b{color:var(--stop)}
-@media (max-width:760px){.reg{grid-template-columns:1fr}.base{grid-template-columns:repeat(2,minmax(0,1fr))}.base>.kpi:last-child{grid-column:1/-1}}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px;align-content:start;min-width:0}
-.kpi b{display:block;font-size:28px;line-height:1.15}.kpi span{font-size:13px;color:var(--muted)}
-.kpi small{font-size:12px;color:var(--muted)}
-.kpi.lead{background:#0f5132;border-color:#0f5132;align-content:center;padding:20px}.kpi.lead b{font-size:52px;color:#fff}.kpi.lead span,.kpi.lead small{color:#d4e8dc}
-.kpi .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.kpi.ok b{color:var(--brand)}.kpi.new b{color:var(--new)}.kpi.warn b{color:var(--warn)}
-.hero2{display:grid!important;grid-template-columns:auto minmax(150px,1fr);gap:0;align-items:center;padding:20px 18px!important}
-.hero2 .hl{padding-right:18px;display:flex;align-items:center;justify-content:center;min-width:110px}
-.hero2 .big{display:inline-block;white-space:nowrap;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-weight:700;font-size:84px;line-height:1;color:#fff;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
-.hero2 .cap{font-size:13px;color:#cfe3d7;margin-top:6px}
-.hero2 .hr{border-left:1px solid rgba(255,255,255,.16);padding-left:16px;display:grid}
-.hero2 .li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;font-size:13px;color:#cfe3d7;border-bottom:1px solid rgba(255,255,255,.10)}
-.hero2 .li:last-child{border-bottom:none}
-.hero2 .li span{white-space:nowrap}
-.hero2 .li strong{font-size:15px;color:#fff;font-weight:600}
-.prog{height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--brand2)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;min-width:0}
-h2{font-size:17px;margin:0}.note{font-size:13px;color:var(--muted);margin:0}
-.bars{display:grid;gap:10px}
-.brow{display:grid;grid-template-columns:minmax(90px,130px) 1fr 40px;align-items:center;gap:10px}
-.brow .n{font-weight:600}.brow .t{font-weight:700;text-align:right}
-.track{height:22px;background:var(--track);border-radius:6px;display:flex;overflow:hidden}
-.track i{display:block;height:100%}
-.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--panel)}
-td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th.l,td.l{text-align:left}td.b{font-weight:700}td.w{color:var(--warn);font-weight:600}
-tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:none}
-th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--brand)}
-.pct{display:inline-grid;gap:3px;min-width:64px;justify-items:end}.pct .bar{width:100%;height:5px;border-radius:3px;background:var(--track);overflow:hidden}.pct .bar i{display:block;height:100%;background:var(--brand2)}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);min-width:0}
-.tools input{flex:1 1 180px}
-.cobox{max-height:560px;overflow:auto}
-.coord{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:520px){.coord{grid-template-columns:1fr}}
-.ck{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px;min-width:0}
-.ck .nm{font-weight:700;font-size:16px}
-.ck .nums{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-.ck .nums div{display:grid}.ck .nums b{font-size:30px;line-height:1.1}.ck .nums span{font-size:12px;color:var(--muted)}
-.ck .nums .a b{color:var(--brand)}
-.ck small{font-size:12px;color:var(--muted)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
-.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+.hero{background:linear-gradient(135deg,#0b3d2a 0%,#0f5132 45%,#0e7c66 100%);color:#fff;padding:22px 0 66px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%)}
+.hero .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:0;position:relative;z-index:1}
+.org{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
+h1{margin:6px 0 4px;font-size:clamp(24px,5.5vw,34px);line-height:1.12;font-weight:800}
+.sub{opacity:.9;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12.5px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.ring{position:relative;width:136px;height:136px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .v b{font-size:32px;font-weight:800;line-height:1}
+.ring .v span{font-size:11px;opacity:.9;margin-top:4px;letter-spacing:.04em;line-height:1.25}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-46px;position:relative;z-index:2}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.tile{border-radius:var(--radius);padding:14px 14px 13px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;min-height:98px}
+.tile:after{content:"";position:absolute;right:-24px;bottom:-24px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.13)}
+.tile .n{font-size:clamp(26px,6.5vw,32px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .l{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.tile .s{font-size:12px;opacity:.88;margin-top:2px}
+.t-reg{background:linear-gradient(135deg,#0f5132,#17774c)} .t-ren{background:linear-gradient(135deg,#0e7c66,#12a083)}
+.t-new{background:linear-gradient(135deg,#c2410c,#ea580c)} .t-act{background:linear-gradient(135deg,#15803d,#22a052)}
+.t-cash{background:linear-gradient(135deg,#1d4ed8,#3b6cf0)} .t-pen{background:linear-gradient(135deg,#b45309,#d97706)}
+.t-26{background:linear-gradient(135deg,#475569,#64748b)} .t-pct{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+.t-gap{background:linear-gradient(135deg,#be123c,#e11d48)} .t-fu{background:linear-gradient(135deg,#0369a1,#0891b2)}
+.sec{margin-top:24px}
+.sec h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:9px;font-weight:800}
+.sec h2:before{content:"";width:6px;height:20px;border-radius:4px;background:linear-gradient(var(--brand),var(--brand2))}
+.hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.grid2{display:grid;gap:10px}
+@media(min-width:760px){.grid2{grid-template-columns:repeat(2,1fr)}}
+.pc{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 15px;border-left:6px solid var(--k)}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pc .nm{font-weight:800;font-size:16px}
+.pc .pct{font-weight:800;font-size:24px;color:var(--k)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:9px 0 9px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--k);width:0;transition:width .9s ease}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.meta b{color:var(--fg)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
+.sc{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 15px}
+.sc .hd{display:flex;justify-content:space-between;align-items:baseline}
+.sc .hd b{font-size:16px} .sc .hd span{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.sc .hd small{font-size:12px;color:var(--muted);font-weight:600;margin-left:4px}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0}
+.stack i{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.legend div{background:var(--bg);border-radius:12px;padding:7px 6px;text-align:center}
+.legend b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.legend span{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.mini{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.mini b{color:var(--fg)}
+.a{color:var(--c-act)} .c{color:var(--c-cash)} .p{color:var(--c-pen)}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;border-radius:9px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:var(--shadow)}
+.seg button:focus-visible,.wleg button:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
 .lc{width:100%;height:auto;display:block}
-.lc text{font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--muted)}
-.lc .grid{stroke:var(--line);stroke-width:1}
-.lc .val{font-weight:700;fill:var(--fg);font-size:12px}
-.wlegend{display:flex;gap:10px 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.wlegend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.wlegend button[aria-pressed=false]{opacity:.35}
-.wlegend i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.wlegend button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-footer{font-size:12px;color:var(--muted);text-align:center}
+.lc text{font:11px system-ui,sans-serif;fill:var(--muted)}
+.lc .g{stroke:var(--line)} .lc .val{fill:var(--fg);font-weight:700}
+.wleg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wleg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 11px;border-radius:99px;background:var(--bg)}
+.wleg button[aria-pressed=false]{opacity:.4}
+.wleg i{width:10px;height:10px;border-radius:50%}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input,.tools select{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);flex:1;min-width:150px}
+.colist{display:grid;gap:8px}
+@media(min-width:760px){.colist{grid-template-columns:repeat(2,1fr)}}
+.cr{background:var(--bg);border-radius:14px;padding:11px 12px}
+.cr .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cr .h b{font-size:15px} .cr .h em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:600;margin-left:6px}
+.cr .h span{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.cr .stack{height:8px;margin:7px 0 6px;background:var(--line)}
+.cr .f{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.cr .f b{font-weight:700}
+.sortby{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:var(--muted);align-items:center}
+.sortby button{all:unset;cursor:pointer;padding:4px 10px;border-radius:99px;background:var(--bg);font-weight:600}
+.sortby button[aria-pressed=true]{background:var(--brand);color:#fff}
+.empty{color:var(--muted);text-align:center;padding:16px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="org">Riyadh KMCC Vengara Mandalam</div>
-    <div class="sub">Saudi KMCC Security Scheme</div>
-    <h1>2027 Renewal Status</h1>
-    <div class="upd" id="upd"></div>
-  </header>
-  <p class="take" id="take"></p>
-  <section class="group" aria-label="2027 registrations">
-    <div class="glabel">2027 registrations</div>
-    <div class="reg"><div id="k-total"></div><div class="stat" id="k-status"></div></div>
-  </section>
-  <section class="group" aria-label="By portal coordinator" id="coord-sec">
-    <div class="glabel">By portal coordinator</div>
-    <div class="coord" id="k-coord"></div>
-  </section>
-  <section class="group" aria-label="Renewal against past 3 years">
-    <div class="glabel">Renewal against past 3 years (2024–2026)</div>
-    <div class="base" id="k-base"></div>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="org">Riyadh KMCC · Vengara Mandalam</div>
+      <h1>Security Scheme 2027</h1>
+      <div class="sub">Renewal &amp; registration progress</div>
+      <div class="chip"><i></i><span id="upd">Updated</span></div>
+    </div>
+    <div class="ring" role="img" id="ringbox" aria-label="Percent of 2026 reached">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/>
+      <circle id="ringv" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.3s ease"/></svg>
+      <div class="v"><b id="ringn">–</b><span>of 2026<br>reached</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tiles" id="tiles"></div>
+
+  <section class="sec">
+    <h2>2027 vs 2026 by Panchayath</h2>
+    <p class="hint">How close each Panchayath is to last year's total, highest first.</p>
+    <div class="grid2" id="cmp"></div>
   </section>
 
-  <section class="card">
-    <h2>2027 registrations by Panchayath</h2>
-    <div class="legend"><span><i style="background:var(--brand2)"></i>Existing renewed</span><span><i style="background:var(--new)"></i>New</span></div>
-    <div class="bars" id="bars"></div>
+  <section class="sec">
+    <h2>2027 status by Panchayath</h2>
+    <p class="hint">Active · Cash in hand · Pending — largest Panchayath first.</p>
+    <div class="grid2" id="st"></div>
   </section>
 
-  <section class="card" id="wk-sec">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Weekly registrations</h2>
-    <div class="seg" role="group" aria-label="Chart view"><button id="wk-w" aria-pressed="true">Weekly</button><button id="wk-c" aria-pressed="false">Cumulative</button></div></div>
-    <p class="note">2027 registrations by registration date. Weeks end on Thursday; the last week is still in progress. The number beside each name is its total. Tap a name to show or hide its line; with only one or two lines on, every week's figure is shown.</p>
-    <div class="wlegend" id="wk-leg"></div>
-    <svg class="lc" id="wk" role="img" aria-label="Line chart of weekly 2027 registrations"></svg>
+  <section class="sec" id="coord-sec">
+    <h2>By portal coordinator</h2>
+    <p class="hint">Registrations entered on each coordinator's portal.</p>
+    <div class="grid2" id="coord"></div>
   </section>
 
-  <section class="card">
-    <h2>Panchayath summary</h2>
-    <p class="note">Active, cash in hand (incl. pending approval) and pending are the 2027 portal status of existing members. % renewed = existing ÷ past 3 years (2024–2026) members.</p>
-    <div class="scroll"><table id="pt"><thead><tr>
-      <th class="l">Panchayath</th><th>Total 2027</th><th>Existing</th><th>New</th><th>Active</th><th>Cash in hand</th><th>Pending</th><th>Past 3 yrs</th><th>Not renewed</th><th>Not renewing</th><th>% renewed</th>
-    </tr></thead><tbody></tbody><tfoot><tr id="ptot"></tr></tfoot></table></div>
+  <section class="sec" id="wk-sec">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+      <h2>Weekly registrations</h2>
+      <div class="seg" role="group" aria-label="Chart view"><button id="wk-w" aria-pressed="true">Weekly</button><button id="wk-c" aria-pressed="false">Cumulative</button></div>
+    </div>
+    <p class="hint">Weeks end on Thursday; the latest week is still in progress. Tap a name to show or hide its line.</p>
+    <div class="card"><svg class="lc" id="wk" role="img" aria-label="Weekly registrations chart"></svg><div class="wleg" id="wk-leg"></div></div>
   </section>
 
-  <section class="card">
+  <section class="sec">
     <h2>C/O summary</h2>
-    <p class="note">Each care-of person's members. Tap a column to sort.</p>
-    <div class="tools"><input id="q" type="search" placeholder="Search C/O" aria-label="Search C/O"><select id="f" aria-label="Panchayath"><option value="">All Panchayaths</option></select></div>
-    <div class="scroll cobox"><table id="ct"><thead><tr>
-      <th class="l"><button data-k="care_of">C/O</button></th><th class="l"><button data-k="panchayath">Panchayath</button></th>
-      <th><button data-k="total_2027">Total 2027</button></th><th><button data-k="existing">Existing</button></th><th><button data-k="new">New</button></th>
-      <th><button data-k="past_3_years">Past 3 yrs</button></th><th><button data-k="not_renewed">Not renewed</button></th><th><button data-k="not_renewing">Not renewing</button></th><th><button data-k="pct_renewed">% renewed</button></th>
-    </tr></thead><tbody></tbody></table></div>
+    <p class="hint">Each C/O's 2027 registrations and remaining follow-up.</p>
+    <div class="card">
+      <div class="tools"><input id="q" type="search" placeholder="Search C/O…" aria-label="Search C/O"><select id="pf" aria-label="Filter by Panchayath"><option value="">All Panchayaths</option></select></div>
+      <div class="sortby" role="group" aria-label="Sort C/O list">Sort:
+        <button data-k="total_2027" aria-pressed="true">Most registered</button>
+        <button data-k="not_renewed" aria-pressed="false">Most to follow up</button>
+        <button data-k="pct_renewed" aria-pressed="false">% renewed</button>
+        <button data-k="care_of" aria-pressed="false">Name</button>
+      </div>
+      <div class="colist" id="colist"></div>
+    </div>
   </section>
-  <footer>Counts only · Source: Security Scheme 2027 portal export</footer>
-</div>
-<script src="data.js?v=1797570304"></script>
+
+  <footer>
+    Counts only — no personal data is published.<br>
+    2027 = renewed past members + new members, from the latest portal exports.<br>
+    Cash in hand includes Pending Approval · Pending includes Eligible/Requested.<br>
+    Past members = 2024–2026 combined list · 2026 = last year's Panchayath-wise count.
+  </footer>
+</main>
+
+<script src="data.js?v=1797571590"></script>
 <script>
 (function(){
-const D=window.SS_DATA, f0=new Intl.NumberFormat('en'), fmt=n=>f0.format(n), pct=v=>(v*100).toFixed(1)+'%';
-const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
-const P=D.panchayath.slice().sort((a,b)=>b.total_2027-a.total_2027||b.pct_renewed-a.pct_renewed);
-const s=k=>P.reduce((a,r)=>a+r[k],0);
-const T={};['total_2027','existing','new','active','cash_in_hand','pending','past_3_years','not_renewed','not_renewing'].forEach(k=>T[k]=s(k));
-T.pct_renewed=T.past_3_years?T.existing/T.past_3_years:0;
-const d=new Date(D.as_of+'T00:00:00Z');
-if(D.updated_at){const u=new Date(D.updated_at);document.getElementById('upd').textContent='Last updated: '+u.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Riyadh'})+' (Riyadh time)';}
-document.getElementById('take').textContent=`${fmt(T.total_2027)} registrations for 2027: ${fmt(T.existing)} renewals from ${fmt(T.past_3_years)} past members (${pct(T.pct_renewed)}) and ${fmt(T.new)} new. ${fmt(T.not_renewed)} past members still to renew${T.not_renewing?`; ${fmt(T.not_renewing)} confirmed not renewing`:''}.`;
-const n=k=>P.reduce((a,r)=>a+(r[k]||0),0);
-const S={active:T.active+n('new_active'),pending:T.pending+n('new_pending'),cash:T.cash_in_hand+n('new_cash_in_hand'),approved:n('approved')+n('new_approved')};
-const tile=(host,cls,val,label,note,dot,prog)=>{const k=el('div','kpi '+cls);const b=el('b',null,typeof val==='number'?fmt(val):val);k.appendChild(b);
- const sp=el('span');if(dot){const d=el('i','dot');d.style.background=dot;sp.appendChild(d);}sp.append(label);k.appendChild(sp);
- if(note)k.appendChild(el('small',null,note));if(prog!=null){const p=el('div','prog');const i=el('i');i.style.width=Math.max(1,Math.min(100,prog*100))+'%';p.appendChild(i);k.appendChild(p);}host.appendChild(k);};
-const share=v=>T.total_2027?pct(v/T.total_2027)+' of registrations':'';
-(()=>{const h=document.getElementById('k-total');const k=el('div','kpi lead hero2');
- const L=el('div','hl');L.append(el('div','big',fmt(T.total_2027)));L.setAttribute('aria-label','Total 2027 registrations');
- const R=el('div','hr');[['Renewed',fmt(T.existing)],['New members',fmt(T.new)],['Renewal rate',pct(T.pct_renewed)]].forEach(([a,b])=>{const r=el('div','li');r.append(el('span',null,a),el('strong',null,b));R.appendChild(r);});
- k.append(L,R);h.appendChild(k);
- const fit=()=>{const big=L.firstChild;const H=k.clientHeight;const W=Math.max(80,k.clientWidth-36-18-150);
-  big.style.fontSize='100px';const r=big.getBoundingClientRect();const capPx=100*0.70;
-  const byH=84, byW=100*W/Math.max(1,r.width);big.style.fontSize=Math.floor(Math.min(byH,byW))+'px';};
- fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
-const KS=document.getElementById('k-status');
-tile(KS,'ok',S.active,'Active members',share(S.active),'var(--brand)');
-tile(KS,'',S.pending,'Pending',share(S.pending),'#c28a1a');
-tile(KS,'',S.cash,'Cash in hand',share(S.cash),'var(--new)');
-tile(KS,'',S.approved,'Approved',share(S.approved),'var(--muted)');
-const KC=document.getElementById('k-coord'),C=(D.coordinator||[]);
-if(!C.length)document.getElementById('coord-sec').hidden=true;
-C.forEach(r=>{const k=el('div','ck');k.appendChild(el('div','nm',r.coordinator));const nm=el('div','nums');
- const a=el('div');a.append(el('b',null,fmt(r.total_2027)),el('span',null,'Registered'));
- const b=el('div','a');b.append(el('b',null,fmt(r.active)),el('span',null,'Active'));nm.append(a,b);k.appendChild(nm);
- const p=el('div','prog');const i=el('i');i.style.width=(r.total_2027?r.active/r.total_2027*100:0)+'%';p.appendChild(i);k.appendChild(p);
- const parts=[`${pct(r.total_2027?r.active/r.total_2027:0)} active`];if(r.approved)parts.push(`${fmt(r.approved)} approved`);if(r.cash_in_hand)parts.push(`${fmt(r.cash_in_hand)} cash in hand`);parts.push(`${fmt(r.pending)} pending`);
- k.appendChild(el('small',null,parts.join(' · ')));KC.appendChild(k);});
-const KB=document.getElementById('k-base');
-tile(KB,'',T.past_3_years,'Past 3 years members','2024 + 2025 + 2026');
-tile(KB,'ok',T.existing,'Renewed',pct(T.pct_renewed)+' of past members',null,T.pct_renewed);
-tile(KB,'warn',T.not_renewed,'Not yet renewed','Follow-up pending');
-tile(KB,'mute',T.not_renewing,'Not renewing','Confirmed: exit, death, other');
-tile(KB,'new',T.new,'New members','Not in past 3 years list');
-const max=Math.max(1,...P.map(r=>r.total_2027)), B=document.getElementById('bars');
-P.forEach(r=>{const row=el('div','brow');row.append(el('div','n',r.panchayath));const tr=el('div','track');tr.title=`${r.panchayath}: ${r.existing} existing + ${r.new} new`;
- const a=el('i');a.style.width=(r.existing/max*100)+'%';a.style.background='var(--brand2)';const b=el('i');b.style.width=(r.new/max*100)+'%';b.style.background='var(--new)';tr.append(a,b);row.append(tr,el('div','t',fmt(r.total_2027)));B.appendChild(row);});
-const W=D.weekly;
-if(!W||!W.weeks.length)document.getElementById('wk-sec').hidden=true;else{
- const PAL={'Total':'var(--brand)','OTHUKKUNGAL':'#2f7d5a','AR NAGAR':'#1f6fb2','VENGARA':'#c2410c','OORAKAM':'#7c3aed','KANNAMANGALAM':'#b8860b','PARAPPOOR':'#db2777','PENDING':'#64748b'};
- const ttl=s=>s==='Total'?'Total':s.split(' ').map(w=>w.length<=2?w:w[0]+w.slice(1).toLowerCase()).join(' ');
- const names=['Total',...Object.keys(W.series).sort((a,b)=>W.series[b].reduce((x,y)=>x+y,0)-W.series[a].reduce((x,y)=>x+y,0))];
- const raw=k=>k==='Total'?W.total:W.series[k];
- const on=new Set(['Total',...names.slice(1).filter(k=>k!=='PENDING')]);let cum=false;
- const svg=document.getElementById('wk'),NS='http://www.w3.org/2000/svg';
- const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
- const lab=w=>{const d=new Date(w+'T00:00:00Z');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});};
- const leg=document.getElementById('wk-leg');
- names.forEach(k=>{const b=el('button');b.setAttribute('aria-pressed',on.has(k));const i=el('i');i.style.background=PAL[k]||'#888';if(k==='Total')i.style.height='4px';const sm=raw(k).reduce((a,c)=>a+c,0);const nb=el('b',null,fmt(sm));nb.style.color='var(--fg)';b.append(i,ttl(k),nb);
-  b.addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw();});leg.appendChild(b);});
- function draw(){svg.textContent='';const n=W.weeks.length,VW=Math.max(320,Math.min(1060,svg.clientWidth||700)),VH=VW<500?260:300,L=36,R=cum?40:16,T=18,B=34;
-  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
-  const ser=names.filter(k=>on.has(k)).map(k=>{let v=raw(k).slice();if(cum){let s=0;v=v.map(x=>s+=x);}return [k,v];});
-  const mx=Math.max(1,...ser.flatMap(s=>s[1]));const st=Math.pow(10,Math.floor(Math.log10(mx)));const step=[1,2,5,10].map(m=>m*st).find(s=>mx/s<=5)||st*10;const top=Math.ceil(mx/step)*step;
-  const x=i=>L+(n<2?0:i*(VW-L-R)/(n-1)),y=v=>T+(VH-T-B)*(1-v/top);
-  for(let v=0;v<=top;v+=step){svg.appendChild(mk('line',{x1:L,x2:VW-R,y1:y(v),y2:y(v),class:'grid'}));const t=mk('text',{x:L-6,y:y(v)+4,'text-anchor':'end'});t.textContent=fmt(v);svg.appendChild(t);}
-  const every=Math.ceil(n/(VW<500?5:10));
-  W.weeks.forEach((w,i)=>{if(i!==n-1&&(i%every||n-1-i<every))return;const t=mk('text',{x:x(i),y:VH-12,'text-anchor':i===0?'start':i===n-1?'end':'middle'});t.textContent=lab(w)+(i===n-1?'*':'');svg.appendChild(t);});
-  const ends=[];ser.slice().reverse().forEach(([k,v])=>{const c=PAL[k]||'#888',tot=k==='Total';
-   svg.appendChild(mk('path',{d:v.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p).toFixed(1)).join(''),fill:'none',stroke:c,'stroke-width':tot?3.5:2,'stroke-linejoin':'round','stroke-linecap':'round'}));
-   v.forEach((p,i)=>{const dot=mk('circle',{cx:x(i),cy:y(p),r:tot?4:3,fill:c});const tt=mk('title',{});tt.textContent=`${ttl(k)} · week ending ${lab(W.weeks[i])}: ${fmt(p)}`;dot.appendChild(tt);svg.appendChild(dot);});
-   const few=ser.length<=2;
-   if(tot||few){v.forEach((p,i)=>{if(!p||(VW<500&&cum&&i!==n-1&&i%2!==(n-1)%2))return;const t=mk('text',{x:x(i),y:y(p)-9,'text-anchor':i===0?'start':i===n-1?'end':'middle',class:'val'});t.style.fill=tot?'':c;t.textContent=fmt(p);svg.appendChild(t);});}
-   else if(cum){ends.push([y(v[n-1])+4,c,v[n-1]]);}});
-  ends.sort((a,b)=>a[0]-b[0]);for(let j=1;j<ends.length;j++)if(ends[j][0]-ends[j-1][0]<13)ends[j][0]=ends[j-1][0]+13;
-  const ov=ends.length?Math.max(0,ends[ends.length-1][0]-(VH-B+4)):0;ends.forEach(e=>{const t=mk('text',{x:x(n-1)+6,y:e[0]-ov,'text-anchor':'start',class:'val'});t.style.fill=e[1];t.textContent=fmt(e[2]);svg.appendChild(t);});}
- const bw=document.getElementById('wk-w'),bc=document.getElementById('wk-c');
- const setv=c=>{cum=c;bw.setAttribute('aria-pressed',!c);bc.setAttribute('aria-pressed',c);draw();};
- bw.addEventListener('click',()=>setv(false));bc.addEventListener('click',()=>setv(true));
- draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150);});}
-const pc=v=>{const w=el('span','pct');w.appendChild(el('span',null,pct(v)));const b=el('span','bar');const i=el('i');i.style.width=Math.min(100,v*100)+'%';b.appendChild(i);w.appendChild(b);return w;};
-const tb=document.querySelector('#pt tbody');
-P.forEach(r=>{const tr=el('tr');[['panchayath','l b'],['total_2027','b'],['existing'],['new'],['active'],['cash_in_hand'],['pending'],['past_3_years'],['not_renewed','w'],['not_renewing'],['pct_renewed']].forEach(([k,c])=>{const td=el('td',c||'');if(k==='pct_renewed')td.appendChild(pc(r[k]));else td.textContent=k==='panchayath'?r[k]:fmt(r[k]);tr.appendChild(td);});tb.appendChild(tr);});
-const ft=document.getElementById('ptot');['Total',fmt(T.total_2027),fmt(T.existing),fmt(T.new),fmt(T.active),fmt(T.cash_in_hand),fmt(T.pending),fmt(T.past_3_years),fmt(T.not_renewed),fmt(T.not_renewing),pct(T.pct_renewed)].forEach((v,i)=>ft.appendChild(el('td',i?'':'l',v)));
-const q=document.getElementById('q'),fs=document.getElementById('f');
-[...new Set(D.co.map(r=>r.panchayath))].sort().forEach(p=>{const o=el('option',null,p);o.value=p;fs.appendChild(o);});
-let sk='total_2027',sd=-1;
-function drawCo(){const tb=document.querySelector('#ct tbody');tb.textContent='';const qq=q.value.trim().toLowerCase(),ff=fs.value;
- D.co.filter(r=>(!ff||r.panchayath===ff)&&(!qq||r.care_of.toLowerCase().includes(qq)))
- .sort((a,b)=>(typeof a[sk]==='number'?a[sk]-b[sk]:String(a[sk]).localeCompare(String(b[sk])))*sd||b.total_2027-a.total_2027)
- .forEach(r=>{const tr=el('tr');[['care_of','l b'],['panchayath','l'],['total_2027','b'],['existing'],['new'],['past_3_years'],['not_renewed','w'],['not_renewing'],['pct_renewed']].forEach(([k,c])=>{const td=el('td',c||'');
-  if(k==='pct_renewed'){if(r.past_3_years>0)td.appendChild(pc(r[k]));else td.textContent='New C/O';}else td.textContent=(k==='care_of'||k==='panchayath')?r[k]:fmt(r[k]);tr.appendChild(td);});tb.appendChild(tr);});
- document.querySelectorAll('#ct th').forEach(th=>th.setAttribute('aria-sort',th.querySelector('button').dataset.k===sk?(sd>0?'ascending':'descending'):'none'));}
-document.querySelectorAll('#ct th button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;sd=sk===k?-sd:(k==='care_of'||k==='panchayath'?1:-1);sk=k;drawCo();}));
-q.addEventListener('input',drawCo);fs.addEventListener('change',drawCo);drawCo();
+const D = window.SS_DATA; if(!D) return;
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n||0).toLocaleString('en-US');
+const el = (t, cls, html) => { const e = document.createElement(t); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pc0 = v => Math.round(v) + '%';
+
+try{ const u = new Date(D.updated_at); $('#upd').textContent = 'Updated ' + u.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'}) + ' · Riyadh'; }catch(e){}
+
+// status split: Active / Cash (incl. pending approval) / Pending (incl. eligible)
+const split = r => ({a:(+r.active||0)+(+r.new_active||0), c:(+r.cash_in_hand||0)+(+r.new_cash_in_hand||0), p:(+r.pending||0)+(+r.approved||0)+(+r.new_pending||0)+(+r.new_approved||0)});
+const P = D.panchayath.filter(p => p.panchayath !== 'Pending');
+const un = D.panchayath.find(p => p.panchayath === 'Pending');
+const sum = k => D.panchayath.reduce((a,p) => a + (+p[k]||0), 0);
+const S = D.panchayath.map(split).reduce((t,s) => ({a:t.a+s.a, c:t.c+s.c, p:t.p+s.p}), {a:0,c:0,p:0});
+const T = {total:sum('total_2027'), ren:sum('existing'), nw:sum('new'), past:sum('past_3_years'), fu:sum('not_renewed')};
+const C = D.compare_2026 || {}; const prevTot = Object.values(C).reduce((a,b) => a+b, 0);
+const pct = prevTot ? T.total/prevTot*100 : 0; const gap = prevTot - T.total;
+
+$('#ringn').textContent = pc0(pct);
+$('#ringbox').setAttribute('aria-label', `${pc0(pct)} of 2026 reached`);
+setTimeout(() => { $('#ringv').style.strokeDashoffset = 326.7*(1 - Math.min(pct,100)/100); }, 200);
+
+[
+  ['t-reg', fmt(T.total), 'Registered 2027', 'renewed + new'],
+  ['t-ren', fmt(T.ren), 'Renewed', pc0(T.ren/T.past*100) + ' of past members'],
+  ['t-new', fmt(T.nw), 'New members', 'joined for 2027'],
+  ['t-act', fmt(S.a), 'Active', pc0(S.a/T.total*100) + ' of 2027'],
+  ['t-cash', fmt(S.c), 'Cash in hand', 'incl. pending approval'],
+  ['t-pen', fmt(S.p), 'Pending', 'awaiting activation'],
+  ['t-26', fmt(prevTot), '2026 total', 'last year'],
+  ['t-pct', pc0(pct), 'of 2026 reached', fmt(T.total) + ' of ' + fmt(prevTot)],
+  ['t-gap', gap > 0 ? fmt(gap) : '+' + fmt(-gap), gap > 0 ? 'To reach 2026' : 'Above 2026', gap > 0 ? 'more registrations' : 'ahead of last year'],
+  ['t-fu', fmt(T.fu), 'To follow up', 'past members not yet renewed'],
+].forEach(([c,n,l,s]) => $('#tiles').appendChild(el('div','tile '+c, `<div class="n">${n}</div><div class="l">${l}</div><div class="s">${s}</div>`)));
+
+const col = v => v >= 100 ? '#15803d' : v >= 90 ? '#0e7c66' : v >= 80 ? '#c2410c' : '#be123c';
+const bars = [];
+P.map(p => ({n:p.panchayath, now:+p.total_2027, prev:C[p.panchayath]})).filter(x => x.prev)
+ .map(x => ({...x, pc:x.now/x.prev*100})).sort((a,b) => b.pc - a.pc)
+ .forEach(x => {
+   const g = x.prev - x.now, k = col(x.pc);
+   const d = el('div','pc'); d.style.setProperty('--k', k);
+   d.innerHTML = `<div class="top"><span class="nm">${esc(x.n)}</span><span class="pct">${pc0(x.pc)}</span></div>
+     <div class="bar"><i data-w="${Math.min(x.pc,100)}"></i></div>
+     <div class="meta"><span>2027 <b>${fmt(x.now)}</b> &nbsp;·&nbsp; 2026 <b>${fmt(x.prev)}</b></span><span class="badge">${g > 0 ? g + ' to go' : (g === 0 ? 'equal to 2026' : '+' + (-g) + ' above 2026')}</span></div>`;
+   $('#cmp').appendChild(d); bars.push(d.querySelector('.bar i'));
+ });
+if(un && +un.total_2027){
+  const d = el('div','pc'); d.style.setProperty('--k','#64748b');
+  d.innerHTML = `<div class="top"><span class="nm">C/O not yet assigned</span><span class="pct">${fmt(un.total_2027)}</span></div><div class="meta" style="margin-top:8px"><span>New members waiting for a C/O — included in the totals.</span></div>`;
+  $('#cmp').appendChild(d);
+}
+setTimeout(() => bars.forEach(b => b.style.width = b.dataset.w + '%'), 250);
+
+const stackHTML = s => { const t = (s.a+s.c+s.p) || 1; return `<div class="stack" aria-hidden="true"><i style="width:${s.a/t*100}%;background:var(--c-act)"></i><i style="width:${s.c/t*100}%;background:var(--c-cash)"></i><i style="width:${s.p/t*100}%;background:var(--c-pen)"></i></div>`; };
+const legendHTML = s => `<div class="legend"><div><b class="a">${fmt(s.a)}</b><span>Active</span></div><div><b class="c">${fmt(s.c)}</b><span>Cash</span></div><div><b class="p">${fmt(s.p)}</b><span>Pending</span></div></div>`;
+
+[...P].sort((a,b) => b.total_2027 - a.total_2027).forEach(p => {
+  const s = split(p);
+  $('#st').appendChild(el('div','sc', `<div class="hd"><b>${esc(p.panchayath)}</b><span>${fmt(p.total_2027)}</span></div>${stackHTML(s)}${legendHTML(s)}
+    <div class="mini"><span>Renewed <b>${fmt(p.existing)}</b></span><span>New <b>${fmt(p.new)}</b></span><span>To follow up <b>${fmt(p.not_renewed)}</b></span><span><b>${pc0(p.pct_renewed*100)}</b> of ${fmt(p.past_3_years)} renewed</span></div>`));
+});
+
+if(!D.coordinator || !D.coordinator.length) $('#coord-sec').hidden = true;
+(D.coordinator||[]).forEach(k => {
+  const s = {a:+k.active||0, c:+k.cash_in_hand||0, p:(+k.pending||0)+(+k.approved||0)};
+  $('#coord').appendChild(el('div','sc', `<div class="hd"><b>${esc(k.coordinator)}</b><span>${fmt(k.total_2027)}</span></div>${stackHTML(s)}${legendHTML(s)}`));
+});
+
+// weekly chart
+const W = D.weekly;
+if(!W || !W.weeks || !W.weeks.length){ $('#wk-sec').hidden = true; } else {
+  const PAL = {Total:'#0f5132',OTHUKKUNGAL:'#0e7c66','AR NAGAR':'#1d4ed8',VENGARA:'#c2410c',OORAKAM:'#7c3aed',KANNAMANGALAM:'#b45309',PARAPPOOR:'#db2777',PENDING:'#64748b'};
+  const ttl = s => s === 'Total' ? 'Total' : s === 'PENDING' ? 'C/O pending' : s.split(' ').map(w => w.length <= 2 ? w : w[0] + w.slice(1).toLowerCase()).join(' ');
+  const names = ['Total', ...Object.keys(W.series).sort((a,b) => W.series[b].reduce((x,y)=>x+y,0) - W.series[a].reduce((x,y)=>x+y,0))];
+  const raw = k => k === 'Total' ? W.total : W.series[k];
+  const on = new Set(['Total']); let cum = false;
+  const svg = $('#wk'), NS = 'http://www.w3.org/2000/svg';
+  const mk = (t,a) => { const e = document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
+  const lab = w => new Date(w+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  names.forEach(k => { const b = el('button'); b.setAttribute('aria-pressed', on.has(k)); const i = el('i'); i.style.background = PAL[k]||'#888';
+    b.append(i, ttl(k) + ' · ' + fmt(raw(k).reduce((a,c)=>a+c,0)));
+    b.onclick = () => { on.has(k) ? on.delete(k) : on.add(k); b.setAttribute('aria-pressed', on.has(k)); draw(); }; $('#wk-leg').appendChild(b); });
+  function draw(){
+    svg.textContent = '';
+    const n = W.weeks.length, VW = Math.max(320, Math.min(1060, svg.clientWidth || 700)), VH = VW < 500 ? 230 : 280, L = 34, R = 18, Tp = 20, B = 28;
+    svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+    const ser = names.filter(k => on.has(k)).map(k => { let v = raw(k).slice(); if(cum){ let s = 0; v = v.map(x => s += x); } return [k,v]; });
+    const mx = Math.max(1, ...ser.flatMap(s => s[1])); const st = Math.pow(10, Math.floor(Math.log10(mx)));
+    const step = [1,2,5,10].map(m => m*st).find(s => mx/s <= 5) || st*10; const top = Math.ceil(mx/step)*step;
+    const x = i => L + (n < 2 ? 0 : i*(VW-L-R)/(n-1)), y = v => Tp + (VH-Tp-B)*(1 - v/top);
+    for(let v = 0; v <= top; v += step){ svg.appendChild(mk('line',{x1:L,x2:VW-R,y1:y(v),y2:y(v),class:'g'})); const t = mk('text',{x:L-6,y:y(v)+4,'text-anchor':'end'}); t.textContent = fmt(v); svg.appendChild(t); }
+    const every = Math.ceil(n/(VW < 500 ? 4 : 8));
+    W.weeks.forEach((w,i) => { if(i !== n-1 && (i % every || n-1-i < every)) return; const t = mk('text',{x:x(i),y:VH-8,'text-anchor':i===0?'start':i===n-1?'end':'middle'}); t.textContent = lab(w); svg.appendChild(t); });
+    ser.slice().reverse().forEach(([k,v]) => { const c = PAL[k]||'#888', tot = k === 'Total';
+      if(tot) svg.appendChild(mk('path',{d:'M'+x(0)+' '+y(0)+v.map((p,i)=>'L'+x(i).toFixed(1)+' '+y(p).toFixed(1)).join('')+'L'+x(n-1)+' '+y(0)+'Z',fill:c,opacity:.09}));
+      svg.appendChild(mk('path',{d:v.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p).toFixed(1)).join(''),fill:'none',stroke:c,'stroke-width':tot?3.5:2.2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+      v.forEach((p,i) => { const d = mk('circle',{cx:x(i),cy:y(p),r:tot?4:3,fill:c}); const tt = mk('title',{}); tt.textContent = `${ttl(k)} · week ending ${lab(W.weeks[i])}: ${fmt(p)}`; d.appendChild(tt); svg.appendChild(d);
+        if((tot || ser.length <= 2) && p && !(VW < 500 && cum && i !== n-1 && (n-1-i) % 2)){ const t = mk('text',{x:x(i),y:y(p)-9,'text-anchor':i===0?'start':i===n-1?'end':'middle',class:'val'}); t.textContent = fmt(p); svg.appendChild(t); } });
+    });
+  }
+  const bw = $('#wk-w'), bc = $('#wk-c');
+  const setv = c => { cum = c; bw.setAttribute('aria-pressed', !c); bc.setAttribute('aria-pressed', c); draw(); };
+  bw.onclick = () => setv(false); bc.onclick = () => setv(true);
+  draw(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+}
+
+// C/O cards
+const rows = (D.co||[]).filter(r => r.care_of && r.panchayath !== 'Pending');
+const pf = $('#pf'); [...new Set(rows.map(r => r.panchayath))].sort().forEach(p => pf.appendChild(new Option(p, p)));
+let sk = 'total_2027';
+function renderCO(){
+  const q = $('#q').value.trim().toLowerCase(), f = pf.value;
+  const rs = rows.filter(r => (!q || r.care_of.toLowerCase().includes(q)) && (!f || r.panchayath === f))
+    .sort((a,b) => sk === 'care_of' ? a.care_of.localeCompare(b.care_of) : (b[sk] - a[sk]) || (b.total_2027 - a.total_2027));
+  const box = $('#colist'); box.textContent = '';
+  if(!rs.length){ box.appendChild(el('div','empty','No C/O matches.')); return; }
+  rs.forEach(r => { const s = split(r);
+    box.appendChild(el('div','cr', `<div class="h"><div><b>${esc(r.care_of)}</b><em>${esc(r.panchayath)}</em></div><span>${fmt(r.total_2027)}</span></div>${stackHTML(s)}
+      <div class="f"><span class="a"><b>${fmt(s.a)}</b> active</span><span class="c"><b>${fmt(s.c)}</b> cash</span><span class="p"><b>${fmt(s.p)}</b> pending</span>
+      <span>new <b>${fmt(r.new)}</b></span><span>follow up <b>${fmt(r.not_renewed)}</b></span><span><b>${pc0(r.pct_renewed*100)}</b> renewed</span></div>`)); });
+}
+document.querySelectorAll('.sortby button').forEach(b => b.onclick = () => { sk = b.dataset.k; document.querySelectorAll('.sortby button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderCO(); });
+$('#q').oninput = renderCO; pf.onchange = renderCO; renderCO();
 })();
 </script>
 </body>
